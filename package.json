@@ -18,7 +18,7 @@
     "shader"
   ],
   "engines": {
-    "node": ">=16"
+    "node": ">=20.9.0"
   },
   "dependencies": {
     "express": "^5.3.0",
