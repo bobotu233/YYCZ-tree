@@ -172,9 +172,22 @@ window.addEventListener("keydown", (e) => {
     resetGestureState();
   }
   if (e.key === "p" || e.key === "P") {
-    const on = togglePreviewMode();
-    showToast(on ? "净屏观赏 · 树仍随手而动（点右上「退出观赏」或按 P 返回）" : "已退出净屏观赏", 2000);
-  }
+  // 开场页还未退出时，不允许进入观赏模式。
+  if (!els.intro.classList.contains("is-leaving")) return;
+
+  // 按住 P 时不连续来回切换。
+  if (e.repeat) return;
+
+  e.preventDefault();
+
+  const on = togglePreviewMode();
+  showToast(
+    on
+      ? "净屏观赏 · 树仍随手而动（点右上「退出观赏」或按 P 返回）"
+      : "已退出净屏观赏",
+    2000
+  );
+}
 });
 
 // 训练面板的「重置识别」按钮 → 清规则层迟滞状态（ML 侧已由面板清）
@@ -782,7 +795,7 @@ function drawTrail() {
 function updateHUD() {
   const label = {
     idle: ["等待手势", "张开手掌，让树在光里舒展", 0.15],
-    fist: ["握拳 · 聚合", "星光收拢，化作一棵圣诞树", 1 - gesture.openness],
+    fist: ["握拳 · 聚合", "星光收拢，化作一棵遇言树", 1 - gesture.openness],
     open: ["张开 · 绽放", "双手开合，缩放并扩散这棵树", gesture.openness],
     pinch: ["捏合 · 悬浮", "星光悬停散开，看着这棵树", 0.9],
     spin: ["旋掌 · 转动", "顺 / 逆时针转动手掌，让树旋转", 0.7],
@@ -925,8 +938,8 @@ function openViewer(rec) {
   closeViewer(true);
 
   els.viewerImage.src = rec.src;
-  els.viewerTitle.textContent = rec.caption || "圣诞回忆";
-  els.viewerDesc.textContent = "有些光，只想与你一起收藏。";
+  els.viewerTitle.textContent = rec.caption || "遇言成真回忆";
+  els.viewerDesc.textContent = "遇言成真幸福万万年！";
   els.viewer.classList.add("is-open");
   root.classList.add("viewer-open");
 
@@ -1070,13 +1083,6 @@ async function addFiles(files) {
       break;
     }
   }
-  // 点击上传区，打开文件选择器
-els.dropzone.addEventListener("click", () => els.fileInput.click());
-els.fileInput.addEventListener("change", (e) => {
-  addFiles(e.target.files);
-  e.target.value = "";
-});
-
   showToast(
     lastError ? `已保存 ${saved} 张 · ${lastError}` : `已保存 ${saved} 张回忆 ✦`,
     4000

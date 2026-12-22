@@ -66,7 +66,7 @@ function frameTexture(image, caption) {
     ctx.fillStyle = "rgba(20,12,4,0.35)"; roundRect(ctx, 30, 546, 452, 62, 5); ctx.fill();
     ctx.fillStyle = "#fff3d4"; ctx.font = '500 27px "Songti SC","SimSun",serif';
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    let text = String(caption || "圣诞回忆");
+    let text = String(caption || "遇言成真回忆");
     if (text.length > 12) text = text.slice(0, 11) + "…";
     ctx.fillText(text, 256, 578);
   };
@@ -426,7 +426,7 @@ function createPhotoObject(rec) {
 }
 
 export function addPhoto(src, caption) {
-  const rec = { id: nextPhotoId(), src, caption: caption || "圣诞回忆" };
+  const rec = { id: nextPhotoId(), src, caption: caption || "遇言成真回忆" };
   photos.push(rec);
   if (booted) createPhotoObject(rec);
   bus.emit("photo:added", rec);

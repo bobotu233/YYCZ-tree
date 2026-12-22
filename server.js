@@ -30,9 +30,10 @@ for (const file of publicFiles) {
   app.get(`/${file}`, (req, res) => res.sendFile(path.join(__dirname, file)));
 }
 app.use("/vendor", express.static(path.join(__dirname, "vendor"), { index: false }));
+app.use("/music", express.static(path.join(__dirname, "music"), { index: false }));
 
 function photoItem(file) {
-  return { url: `/photos/${file}`, name: "圣诞回忆" };
+  return { url: `/photos/${file}`, name: "遇言成真回忆" };
 }
 
 app.get("/photos/:file", (req, res) => {

@@ -41,7 +41,7 @@
       </div>
       <div>
         <div class="kicker"><span></span>Noël · 2026<span></span></div>
-        <h1>A Christmas <em>Wish</em></h1>
+        <h1>The Yu & Yan <em>Quote Collection</em></h1>
         <div class="tagline">遇言成真，幸福万万年！</div>
       </div>
     </div>
@@ -67,6 +67,15 @@
           <rect x="2.5" y="6.5" width="13" height="11" rx="2"/><path d="M15.5 10l6-3v10l-6-3z" stroke-linejoin="round"/>
         </svg>
       </button>
+      <details class="music-menu">
+        <summary>♫ 音乐</summary>
+        <div class="music-panel">
+          <button type="button" data-track="01">月亮</button>
+          <button type="button" data-track="02">遇言星</button>
+          <audio id="music-player" controls preload="none" aria-label="音乐播放器"></audio>
+          <div id="music-status" role="status"></div>
+        </div>
+      </details>
       <span class="action-rule"></span>
       <button class="icon-btn icon-btn--wide" id="trainer-btn" title="手势训练师" aria-label="手势训练师">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -107,7 +116,7 @@
       <span class="dedication__name" id="dedication-name">遇言成真</span>
     </div>
     <div class="dedication__line"><span></span><i>✦</i><span></span></div>
-    <div class="dedication__foot" id="dedication-foot">Merry Christmas · 2026</div>
+    <div class="dedication__foot" id="dedication-foot">Yu & Yan · 2026</div>
     <button class="dedication__edit" id="dedication-edit" title="修改题字" aria-label="修改题字">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7.5 18.5 3 20l1.5-4.5L16.5 3.5z"/>
@@ -246,7 +255,7 @@
               <span class="dedication__name" id="dedication-preview-name">亲爱的</span>
             </div>
             <div class="dedication__line"><span></span><i>✦</i><span></span></div>
-            <div class="dedication__foot">Merry Christmas · 2026</div>
+            <div class="dedication__foot">Yu & Yan · 2026</div>
           </div>
         </div>
       </div>
@@ -328,10 +337,10 @@
         <span></span>
       </div>
 
-      <div class="intro__eyebrow kicker"><span></span>Merry Christmas<span></span></div>
+      <div class="intro__eyebrow kicker"><span></span>Yu & Yan: Where Words Come True<span></span></div>
       <h1>
         <span class="intro__zh">遇言成真</span>
-        <span class="intro__en">A Christmas Wish</span>
+        <span class="intro__en">Yu & Yan: Where Words Come True</span>
       </h1>
       <p class="intro__lead">用双手，把散落的光聚成一棵树。<br>把遇言成真的回忆，一颗一颗挂上去。</p>
 
@@ -373,5 +382,28 @@
 </main>
 
 <script type="module" src="./app.js"></script>
+<script>
+  const musicPlayer = document.querySelector("#music-player");
+  const musicStatus = document.querySelector("#music-status");
+
+  document.querySelectorAll(".music-menu [data-track]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const trackUrl = `/music/${button.dataset.track}.mp3`;
+      musicStatus.textContent = "";
+
+      if (musicPlayer.getAttribute("src") !== trackUrl) {
+        musicPlayer.setAttribute("src", trackUrl);
+      }
+
+      try {
+        await musicPlayer.play();
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          musicStatus.textContent = "播放失败，请检查歌曲文件是否已上传。";
+        }
+      }
+    });
+  });
+</script>
 </body>
 </html>

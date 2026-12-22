@@ -2935,7 +2935,8 @@ textarea:focus {
 }
 .cinema-exit svg { width: 13px; height: 13px; }
 #experience.is-cinema .cinema-exit {
-  opacity: 0.28;
+  opacity: 0.8;
+  color: var(--ivory);
   pointer-events: auto;
   visibility: visible;
 }
@@ -3074,4 +3075,54 @@ textarea:focus {
 
 @media (max-width: 720px) {
   .welcome-card { right: 12px; left: 12px; bottom: 108px; width: auto; }
+}
+.music-menu {
+  position: relative;
+  color: inherit;
+}
+
+.music-menu > summary {
+  display: block;
+  padding: 0.5rem 0.7rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.music-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.music-panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 20;
+  display: grid;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  width: min(17rem, 80vw);
+  padding: 0.75rem;
+  border: 1px solid #756744;
+  border-radius: 0.9rem;
+  background: #101b17;
+  color: #eee4ca;
+}
+
+.music-panel button {
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #51472f;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.music-panel audio {
+  width: 100%;
+}
+
+#music-status:empty {
+  display: none;
 }

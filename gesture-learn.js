@@ -308,7 +308,16 @@ function loadNN() {
    ============================================================ */
 export const config = { engine: "knn", takeover: false, captureLabel: "point", continuous: false, showPanel: true, previewMode: false };
 function loadCfg() {
-  try { Object.assign(config, JSON.parse(localStorage.getItem(LS_CFG) || "{}")); } catch (e) {}
+  try {
+    const saved = JSON.parse(localStorage.getItem(LS_CFG) || "{}");
+    Object.assign(config, saved);
+  } catch (e) {
+    // 无法读取配置时，继续使用默认配置
+  }
+
+  // 观赏模式是本次页面的临时状态。
+  // 刷新后先显示开场页，不恢复上一次的观赏模式。
+  config.previewMode = false;
 }
 function saveCfg() { try { localStorage.setItem(LS_CFG, JSON.stringify(config)); } catch (e) {} }
 
@@ -459,7 +468,7 @@ export function initTrainer() {
         <button class="trainer__btn" id="trainer-train">训练模型</button>
       </div>
       <div class="trainer__tools">
-        <label class="trainer__switch"><input type="checkbox" id="trainer-takeover"><span></span>ML 接管圣诞树</label>
+        <label class="trainer__switch"><input type="checkbox" id="trainer-takeover"><span></span>ML 接管遇言树</label>
         <select class="trainer__select" id="trainer-engine">
           <option value="knn">k-NN 即时</option>
           <option value="nn">神经网络</option>
