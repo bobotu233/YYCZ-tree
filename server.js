@@ -118,6 +118,24 @@ app.post(
   }
 );
 
+const AADMIN_CODE = process.env.ADMIN_CODE || "";
+
+app.delete("/api/photos/:file", async (req, res) => {
+  if (!ADMIN_CODE){
+    return res.status(503).json({ error: "站长尚未设置管理口令"});
+  }
+  if (req.get("X-Admin-Code") !== ADMIN_CODE){
+    return res.status(401).json({ error: "管理口令不正确" });
+  }
+  const file = req.params.file;
+  if (!PHOTO_NAME.test(file)){
+    return res.status(400).json({ error: "照片文件名不正确"});
+  }
+  //重复删除同一种照片时，也返回成功。
+  await fs.rm(path.join(PHOTO_DIR, file), { force: true });
+  res.status(204).end();
+});
+
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
   if (err.status === 413) return res.status(413).json({ error: "单张照片不能超过 5 MB" });
