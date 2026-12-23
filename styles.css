@@ -3126,3 +3126,9 @@ textarea:focus {
 #music-status:empty {
   display: none;
 }
+@media (hover: none) {
+  .memory-card__remove {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
