@@ -1009,16 +1009,66 @@ function renderMemory() {
     title.textContent = rec.caption;
     card.appendChild(title);
 
-    const open = () => { closeMemory(); openViewer(rec); };
+    if (/^\/photos\/[0-9a-f-]{36}\.jpg$/.test(rec.src)) {
+      const deleteBtn = document.createElement("button");
+      deleteBtn.type = "button";
+      deleteBtn.className = "memory-card__remove";
+      deleteBtn.textContent = "×";
+      deleteBtn.title = "删除照片";
+      deleteBtn.setAttribute("aria-label", `删除第 ${i + 1} 张照片`);
+      deleteBtn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+
+        if (!window.confirm("确定永久删除这张照片？所有访客都会受到影响。")) {
+          return;
+        }
+
+        const code = window.prompt("请输入相册管理口令")?.trim();
+        if (!code) return;
+
+        deleteBtn.disabled = true;
+        try {
+          const res = await fetch(`/api${rec.src}`, {
+            method: "DELETE",
+            headers: { "X-Admin-Code": code },
+          });
+
+          if (!res.ok) {
+            const data = await res.json().catch(() => ({}));
+            throw new Error(data.error || `删除失败（${res.status}）`);
+          }
+
+          // 等正在进行的相册加载完成，再移除画面中的照片。
+          await photoListRequest;
+          removePhoto(rec.id);
+          showToast("照片已从共享相册删除");
+        } catch (err) {
+          console.error("删除照片失败", err);
+          showToast(err.message || "删除失败，请稍后重试", 4000);
+        } finally {
+          deleteBtn.disabled = false;
+        }
+      });
+
+      card.appendChild(deleteBtn);
+    }
+
+    const open = () => {
+      closeMemory();
+      openViewer(rec);
+    };
+
     card.addEventListener("click", open);
-    card.addEventListener("keydown", (e) => { if (e.key === "Enter") open(); });
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && e.target === card) open();
+    });
+
     els.memoryList.appendChild(card);
   });
+
   els.memoryCount.textContent = String(photos.length).padStart(2, "0");
 }
-bus.on("photo:added", renderMemory);
-bus.on("photo:removed", renderMemory);
-renderMemory();
+
 
 function openMemory() {
   els.memoryPanel.classList.add("is-open");
