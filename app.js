@@ -1068,6 +1068,9 @@ function renderMemory() {
 
   els.memoryCount.textContent = String(photos.length).padStart(2, "0");
 }
+bus.on("photo:added", renderMemory);
+bus.on("photo:removed", renderMemory);
+renderMemory();
 
 
 function openMemory() {
